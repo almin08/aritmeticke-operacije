@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <title>Aritmetičke operacije</title>
+  <script>
+    function pokreniKalkulator() {
+      // Unos prvog broja
+      let prvi = prompt("Unesite prvi broj:");
+      let broj1 = Number(prvi);
+
+      // Provera da li je broj
+      if (isNaN(broj1)) {
+        alert("Prvi unos nije broj!");
+        return;
+      }
+
+      // Unos operacije
+      let operacija = prompt("Unesite operaciju (+, -, *, /):");
+
+      // Unos drugog broja
+      let drugi = prompt("Unesite drugi broj:");
+      let broj2 = Number(drugi);
+
+      if (isNaN(broj2)) {
+        alert("Drugi unos nije broj!");
+        return;
+      }
+
+      let rezultat;
+
+      // Izračunavanje
+      if (operacija === "+") {
+        rezultat = broj1 + broj2;
+      } else if (operacija === "-") {
+        rezultat = broj1 - broj2;
+      } else if (operacija === "*") {
+        rezultat = broj1 * broj2;
+      } else if (operacija === "/") {
+        if (broj2 === 0) {
+          alert("Deljenje nulom nije dozvoljeno!");
+          return;
+        }
+        rezultat = broj1 / broj2;
+      } else {
+        alert("Nepoznata operacija! Koristite +, -, * ili /.");
+        return;
+      }
+
+      // Prikaz rezultata
+      alert("Rezultat je: " + rezultat);
+    }
+  </script>
+</head>
+<body>
+  <h2>Aritmetičke operacije u JavaScript-u</h2>
+  <button onclick="pokreniKalkulator()">Pokreni program</button>
+</body>
+</html>
